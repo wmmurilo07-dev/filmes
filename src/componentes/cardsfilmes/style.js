@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native'
 const styles = StyleSheet.create({
   containerFilmes: {
     width: 160,
+    height: 300,
     marginRight: 16,
     padding: 8,
     backgroundColor: '#ffffff',

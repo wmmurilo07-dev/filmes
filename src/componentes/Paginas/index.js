@@ -13,21 +13,13 @@ export default function Home() {
 
 
     async function buscarFilmes() {
-      const url = 'https://api.themoviedb.org/3/movie/top_rated?language=pt-BR&page=1';
-      const options = {
-        method: 'GET',
-        headers: {
-          accept: 'application/json',
-          Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxOTg5YmMxZjRjYjgxMjMwMjM2ZjIxNGM2Y2RlYWE4MCIsIm5iZiI6MTc1NTAyMTU3OC41MTYsInN1YiI6IjY4OWI4MTBhMmY3NjBiMTQ5ZDFhMzIyOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.iwvvtebdC32yXRl-9lTdlvBIOTV17dpcwD4OouxtlJ4'
-        }
-      };
+      const url = 'https://dattebayo-api.onrender.com/characters';
 
-
-      const responses = await fetch(url, options)
+      const responses = await fetch(url)
       const data = await responses.json();
-      console.log(data);
+      console.log(data.characters);
 
-      setMovies(data.results)
+      setMovies(data.characters)
 
 
     }
@@ -138,7 +130,7 @@ export default function Home() {
       <Pesquisa />
 
       <Banner />
-      <View style={{ width: "100%", height: 1200 }}>
+      <View style={{ width: "100%", height: 1600 }}>
         <Text style={styles.sectionTitle}>Melhores Ranqueados</Text>
         <FlatList
 
@@ -152,11 +144,8 @@ export default function Home() {
 
             <CardFilmes
 
-              titulo={item.title}
-              nota={item.note_average}
-              imagem={item.poster_path}
-              descricao={item.overview}
-              plataforma={item.release_date}
+              titulo={item.name}
+              imagem={item.images}
 
             />
 

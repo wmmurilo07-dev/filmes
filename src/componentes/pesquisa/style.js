@@ -3,9 +3,6 @@ import Cabecalho from '../cabecalho/index'
 import Pesquisa from '../pesquisa/index'
 import Banner from '../banner/index'
 import CardFilmes from "../cardsfilmes/index"
-import DATA from "../data/movies"
-import XBOX from "../data/xbox"
-import NINTENDO from "../data/nintendo"
 import { useState, useEffect } from 'react';
 
 export default function Home() {
